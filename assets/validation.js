@@ -108,7 +108,7 @@ function audit(book,opt){
   function count(k,required=false){if(!cols[k])return null;let v=clean(get(k));if(!v&&!required)return null;let n=Number(v);if(!/^\d+(?:\.0+)?$/.test(v)||!Number.isSafeInteger(n)||n<0){add(r,'Error',fields[k],show(v),'Expected a non-negative whole number. Verify the source entry.');return null;}return n;}
   const reg=count('registered',true),ac=count('arrCount',true),dc=count('depCount',true),staff=count('staff'),female=count('female'),ob=count('observers');count('duty');
   if(reg===0)add(r,'Review','D.1','0','Confirm the voter list really contains zero registered voters.');
-  for(const [n,k] of [[ac,'arrCount'],[dc,'depCount']])if(reg!==null&&n!==null&&n>=reg)add(r,'Review',`D.1 / ${fields[k]}`,`Registered ${reg}; voted ${n}`,n===reg?'Turnout equals the voter list. Confirm the count.':'Turnout exceeds the voter list. Verify count scope, including duty-certificate voters.');
+  for(const [n,k] of [[ac,'arrCount'],[dc,'depCount']])if(reg!==null&&n!==null&&n>=reg)add(r,n===reg?'Review':'Error',`D.1 / ${fields[k]}`,`Registered ${reg}; voted ${n}`,n===reg?'Turnout equals the voter list. Confirm the count.':'Turnout exceeds the voter list. Verify count scope, including duty-certificate voters.');
   if(ac!==null&&dc!==null&&dc<ac)add(r,'Error','D.2 / I.2',pairs(ac,dc),'Cumulative voters decreased between arrival and departure. Verify both counts.');
   if(staff!==null&&female!==null&&female>staff)add(r,'Error','E.1 / E.1.1',`Total ${staff}; female ${female}`,'Female polling staff exceeds total polling staff.');
   if(ob!==null&&opt.crowd!==null&&ob>opt.crowd)add(r,'Review','E.3',String(ob),`Citizen observer count exceeds the review threshold (${opt.crowd}). Confirm the count.`);

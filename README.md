@@ -36,7 +36,7 @@ eom-form-validator/
 ## What each form checks
 
 - **A — Opening:** visit times, opening-delay follow-ups, staff and registration counts, and station identity.
-- **B — Voting:** visit times, voter counts and order, staff counts, follow-ups, duplicates, and station identity. A departure count (I.2) below the arrival count (D.2) is an error, since the cumulative total cannot fall; equal arrival and departure turnout is allowed. A count at or over the voter list (D.1) is a review flag because the treatment of duty-certificate voters may need confirmation.
+- **B — Voting:** visit times, voter counts and order, staff counts, follow-ups, duplicates, and station identity. A departure count (I.2) below the arrival count (D.2) is an error, since the cumulative total cannot fall; equal arrival and departure turnout is allowed. A count over the voter list (D.1) is an error; a count exactly equal to the list is a review flag, because the treatment of duty-certificate voters (D.3) may need confirmation. Both comparisons apply to D.2 and I.2.
 - **C — Closing and counting:** visit and counting time windows, queue and closing follow-ups, and station identity. Possible midnight crossings are review items.
 - **D — Collation:** collating-centre details, visit weekdays and times, selected follow-ups and count/rating fields. No polling-stream check applies.
 - **Campaign Report:** event dates and times, percentages, speaker counts and conditional responses. No polling-stream check applies.
