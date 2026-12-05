@@ -40,3 +40,16 @@ test('team numbers use A.0 and A.1, preserve padding, and do not guess',()=>{
  ctx.campaign={form:'Campaign',header:{A:'A.1 LTO team'},rows:[{n:3,cells:{A:'LTO01'}}]};
  assert.deepEqual(json('[...teamNumbers(campaign).values()]'),['LTO01']);
 });
+test('Form B turnout counts: departure below arrival, and departure at or over the voter list',()=>{
+ ctx.counts={form:'B',header:{
+  A:'A.2 Time of arrival',B:'I.1 Time of departure',C:'B.4 Polling station number',
+  D:'D.1 Total number of voters on the voter list',
+  E:'D.2 Total number of voters who had already voted at the time of your arrival',
+  F:'I.2 Total number of voters who had voted at the time of your departure'},rows:[
+  {n:3,cells:{A:'08:00',B:'10:00',C:'101011',D:'500',E:'10',F:'120'}},
+  {n:4,cells:{A:'08:00',B:'10:00',C:'101012',D:'500',E:'40',F:'23'}},
+  {n:5,cells:{A:'08:00',B:'10:00',C:'101013',D:'100',E:'10',F:'150'}},
+  {n:6,cells:{A:'08:00',B:'10:00',C:'101014',D:'100',E:'10',F:'100'}}]};
+ assert.deepEqual(json('audit(counts,{limit:120,opens:null,closes:null,crowd:50}).map(({row,severity,field})=>[row,severity,field])'),
+  [[4,'Error','D.2 / I.2'],[5,'Review','D.1 / I.2'],[6,'Review','D.1 / I.2']]);
+});
