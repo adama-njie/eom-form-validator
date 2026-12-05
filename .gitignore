@@ -1,0 +1,13 @@
+# Never commit observer exports, follow-up reports or local test fixtures
+*.xlsx
+*.xlsm
+*.xls
+*.xlsb
+*.csv
+private/
+local-data/
+.env*
+# Local tooling
+node_modules/
+.DS_Store
+Thumbs.db
