@@ -2,6 +2,12 @@
 
 Offline data-quality checks for Eday exports used in The Gambia election observation workflow. The validator reads one original `.xlsx` at a time in the browser, identifies the form by its headers, and produces a flagged-row list you can filter and export as a CSV. It never uploads or changes the workbook, and it does not store results after the page closes.
 
+## Use it online
+
+**https://adama-njie.github.io/eom-form-validator/**
+
+The page is served as static files and runs entirely in your browser: the workbook you select is never uploaded. After the first visit the browser can serve it from cache, so it keeps working offline.
+
 ## Run on Windows
 
 1. Extract the `eom-form-validator` folder. Keep all subfolders with `index.html`.
